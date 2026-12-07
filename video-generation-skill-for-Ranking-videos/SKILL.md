@@ -1,5 +1,5 @@
 ---
-name: top-n-buyers-guide
+name: video-generation-skill-for-Ranking-videos
 description: Make ranked "Top N <product> under <budget>" videos — countdown listicles and buyer's guides — as code, in the Swiss-numeral + data-story + editorial-dossier look. Use when the user asks for a "top 7 phones under 30,000", "best 5 laptops under $1000", "top 10 … ranked", a ranked countdown, a comparison short, or a buyer's guide. Not for single-product reviews, unboxings, or pure entertainment rankings.
 ---
 
@@ -206,12 +206,12 @@ Formula: `card = (total − hook − rules − reveal − recap) / (N − 1)`. T
 
 ## Install
 
-Project-level (already done here): `.claude/skills/top-n-buyers-guide/`
+Project-level (already done here): `.claude/skills/video-generation-skill-for-Ranking-videos/`
 
 Global for Claude Code:
 
 ```bash
-cp -r .claude/skills/top-n-buyers-guide ~/.claude/skills/
+cp -r .claude/skills/video-generation-skill-for-Ranking-videos ~/.claude/skills/
 ```
 
 Other agents: copy to `.agents/skills/` (Codex/Cursor) or point the agent at `SKILL.md` directly.

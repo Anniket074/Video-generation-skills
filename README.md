@@ -1,4 +1,14 @@
-# Top-N Buyer's Guide
+# Video Generation Skills
+
+A collection of agent skills for making videos as code. Each skill is a self-contained folder with a `SKILL.md`.
+
+| Skill | What it makes |
+|---|---|
+| [`video-generation-skill-for-Ranking-videos/`](video-generation-skill-for-Ranking-videos/) | Ranked countdown / buyer's-guide videos ("Top 7 mobiles under ₹30,000") |
+
+---
+
+# Ranking videos
 
 **An agent skill that turns a list of products into a ranked buyer's-guide video — as code.**
 
@@ -50,32 +60,32 @@ The skill is a folder with a `SKILL.md`. Any agent that can read files and run c
 **Claude Code (project):**
 
 ```bash
-git clone https://github.com/Anniket074/top-n-buyers-guide.git
+git clone https://github.com/Anniket074/Video-generation-skills.git
 mkdir -p .claude/skills
-cp -r top-n-buyers-guide/skills/top-n-buyers-guide .claude/skills/
+cp -r Video-generation-skills/video-generation-skill-for-Ranking-videos .claude/skills/
 ```
 
 **Claude Code (global):**
 
 ```bash
-cp -r top-n-buyers-guide/skills/top-n-buyers-guide ~/.claude/skills/
+cp -r Video-generation-skills/video-generation-skill-for-Ranking-videos ~/.claude/skills/
 ```
 
 **Codex / Cursor / other agents:**
 
 ```bash
-cp -r top-n-buyers-guide/skills/top-n-buyers-guide .agents/skills/
+cp -r Video-generation-skills/video-generation-skill-for-Ranking-videos .agents/skills/
 ```
 
 **Skills CLI:**
 
 ```bash
-npx skills add Anniket074/top-n-buyers-guide
+npx skills add Anniket074/Video-generation-skills
 ```
 
 **Or just point your agent at it:**
 
-> Read `skills/top-n-buyers-guide/SKILL.md` and follow it.
+> Read `video-generation-skill-for-Ranking-videos/SKILL.md` and follow it.
 
 ## Use it
 
@@ -83,7 +93,7 @@ npx skills add Anniket074/top-n-buyers-guide
 
    ```bash
    mkdir top7-phones && cd top7-phones
-   cp ../top-n-buyers-guide/skills/top-n-buyers-guide/assets/example-products.json products.json
+   cp ../Video-generation-skills/video-generation-skill-for-Ranking-videos/assets/example-products.json products.json
    ```
 
 2. **Add product images** — transparent PNGs, ≥1440 px wide, in `public/products/`.
@@ -130,7 +140,7 @@ One file drives everything:
 Validate before rendering:
 
 ```bash
-python skills/top-n-buyers-guide/scripts/check_products.py products.json \
+python video-generation-skill-for-Ranking-videos/scripts/check_products.py products.json \
   --n 7 --budget 30000 --public public/
 ```
 
@@ -154,11 +164,12 @@ Hook → Rules → Countdown #7 → … → #1 → Reveal → Recap
 
 | File | Job |
 |---|---|
-| `skills/top-n-buyers-guide/SKILL.md` | Workflow, beat sheet, card anatomy, eight hard rules |
+| `video-generation-skill-for-Ranking-videos/SKILL.md` | Workflow, beat sheet, card anatomy, the hard rules |
 | `references/design-system.md` | Tokens, type scale, grid, components, motion, sound |
 | `references/data-contract.md` | JSON schema and the rules that make cards comparable |
 | `references/remotion-recipe.md` | Component tree and working code |
 | `references/qa-checks.md` | Delivery checklist + `REPORT.md` template |
+| `references/audio-pipeline.md` | Voice-over, synthesized score, ducking, loudness |
 | `assets/example-products.json` | A complete 7-item set |
 | `scripts/check_products.py` | Validator, stdlib only |
 
@@ -167,6 +178,7 @@ Hook → Rules → Countdown #7 → … → #1 → Reveal → Recap
 - Node.js 18+ and ffmpeg
 - A Remotion 4 project (the skill builds one; the recipe needs `remotion` and `react`)
 - Python 3 for the validator (no third-party packages)
+- Optional, for the audio pipeline: Python 3 with `numpy` and `edge-tts`
 
 ## Design decisions worth knowing
 
