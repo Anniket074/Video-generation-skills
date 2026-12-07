@@ -5,6 +5,7 @@ A collection of agent skills for making videos as code. Each skill is a self-con
 | Skill | What it makes |
 |---|---|
 | [`video-generation-skill-for-Ranking-videos/`](video-generation-skill-for-Ranking-videos/) | Ranked countdown / buyer's-guide videos ("Top 7 mobiles under ₹30,000") |
+| [`ink-wash-style/`](ink-wash-style/) | Sumi-e ink-wash story explainers (Sekiro-style): rice paper, washes, vermilion seals, vertical kanji |
 
 ---
 
