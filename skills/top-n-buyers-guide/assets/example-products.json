@@ -1,0 +1,124 @@
+{
+  "_comment": "SAMPLE ONLY - product names are fictional. Replace every price and spec with a sourced figure before publishing.",
+  "category": "mobiles",
+  "budget": 30000,
+  "currency": "INR",
+  "asOf": "2026-12-07",
+  "region": "India",
+  "angle": "value",
+  "specLabels": ["Battery", "Display", "Charging"],
+  "products": [
+    {
+      "rank": 1,
+      "name": "Nova X7 Pro",
+      "price": 27499,
+      "image": "products/nova-x7-pro.png",
+      "specs": [
+        { "label": "Battery", "value": "5500 mAh", "score": 67 },
+        { "label": "Display", "value": "120 Hz", "score": 71 },
+        { "label": "Charging", "value": "67 W", "score": 79 }
+      ],
+      "verdict": "Best all-rounder at this budget",
+      "sources": [
+        "https://example.com/nova-x7-pro/specs",
+        "https://example.com/nova-x7-pro/price"
+      ]
+    },
+    {
+      "rank": 2,
+      "name": "Vela 12",
+      "price": 24999,
+      "image": "products/vela-12.png",
+      "specs": [
+        { "label": "Battery", "value": "5000 mAh", "score": 33 },
+        { "label": "Display", "value": "144 Hz", "score": 100 },
+        { "label": "Charging", "value": "80 W", "score": 100 }
+      ],
+      "verdict": "Fastest charging here",
+      "sources": [
+        "https://example.com/vela-12/specs",
+        "https://example.com/vela-12/price"
+      ]
+    },
+    {
+      "rank": 3,
+      "name": "Aster 5G",
+      "price": 29999,
+      "image": "products/aster-5g.png",
+      "specs": [
+        { "label": "Battery", "value": "6000 mAh", "score": 100 },
+        { "label": "Display", "value": "120 Hz", "score": 71 },
+        { "label": "Charging", "value": "33 W", "score": 24 }
+      ],
+      "verdict": "Biggest battery in the list",
+      "sources": [
+        "https://example.com/aster-5g/specs",
+        "https://example.com/aster-5g/price"
+      ]
+    },
+    {
+      "rank": 4,
+      "name": "Kite 8",
+      "price": 21999,
+      "image": "products/kite-8.png",
+      "specs": [
+        { "label": "Battery", "value": "5200 mAh", "score": 47 },
+        { "label": "Display", "value": "90 Hz", "score": 36 },
+        { "label": "Charging", "value": "45 W", "score": 44 }
+      ],
+      "verdict": "Best display under 22k",
+      "sources": [
+        "https://example.com/kite-8/specs",
+        "https://example.com/kite-8/price"
+      ]
+    },
+    {
+      "rank": 5,
+      "name": "Lumen 3",
+      "price": 19499,
+      "image": "products/lumen-3.png",
+      "specs": [
+        { "label": "Battery", "value": "4800 mAh", "score": 20 },
+        { "label": "Display", "value": "120 Hz", "score": 71 },
+        { "label": "Charging", "value": "65 W", "score": 76 }
+      ],
+      "verdict": "Lightest body, still 120 Hz",
+      "sources": [
+        "https://example.com/lumen-3/specs",
+        "https://example.com/lumen-3/price"
+      ]
+    },
+    {
+      "rank": 6,
+      "name": "Orbit 9",
+      "price": 16999,
+      "image": "products/orbit-9.png",
+      "specs": [
+        { "label": "Battery", "value": "5000 mAh", "score": 33 },
+        { "label": "Display", "value": "60 Hz", "score": 0 },
+        { "label": "Charging", "value": "18 W", "score": 0 }
+      ],
+      "verdict": "Longest software support here",
+      "sources": [
+        "https://example.com/orbit-9/specs",
+        "https://example.com/orbit-9/price"
+      ]
+    },
+    {
+      "rank": 7,
+      "name": "Pulse Mini",
+      "price": 13999,
+      "image": "products/pulse-mini.png",
+      "specs": [
+        { "label": "Battery", "value": "4500 mAh", "score": 0 },
+        { "label": "Display", "value": "90 Hz", "score": 36 },
+        { "label": "Charging", "value": "25 W", "score": 11 }
+      ],
+      "verdict": "Best small-phone pick",
+      "sources": [
+        "https://example.com/pulse-mini/specs",
+        "https://example.com/pulse-mini/price"
+      ]
+    }
+  ]
+}
