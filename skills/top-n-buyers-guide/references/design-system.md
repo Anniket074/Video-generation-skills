@@ -133,3 +133,5 @@ Card length at 45 s / N=7 = 5.0 s = 150 frames. Enter in 30, hold 36, the rest i
 - One short transient on each card cut; a riser (300 ms) into #1; a heavier hit on #1.
 - Master: −14 LUFS integrated, true peak ≤ −1 dBTP.
 - If there is no VO, the bed can sit at −14 LUFS; keep the transitions audible.
+
+For the full voice-over + synthesized-score pipeline (edge-tts, ducking, measure-then-gain loudness), see `audio-pipeline.md`.

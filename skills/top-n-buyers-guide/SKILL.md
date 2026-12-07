@@ -59,6 +59,19 @@ python scripts/check_products.py products.json --n 7 --budget 30000 --public pub
 - Type: one grotesk for numerals and headings, one for body. Tabular figures on.
 - Music: instrumental bed, cuts on the bar. Default 120 BPM → card = 2 bars = 4 s.
 
+### 2.5 The metric hero
+
+When the ranked things have no price (anime, games, films, restaurants), keep the layout and swap the hero number:
+
+| Price video | Metric video |
+|---|---|
+| Product cutout (transparent PNG) | Poster / still in its own aspect ratio (2:3 for anime covers), rounded corners |
+| Price, 104 px accent | **Score or rating**, 96 px accent, with a 420 px gauge bar under it |
+| 3 spec chips | 3 metadata chips (episodes / year / studio) |
+| as-of date on the cards | source + date on the hook and in the recap |
+
+Use the subject's dominant colour (cover art has one) for a soft radial glow behind the poster. Keep the numeral, the grid and the countdown identical to the product version.
+
 ### 3. Build
 
 Default route: **Remotion** — see `references/remotion-recipe.md` for the component tree, layout constants and working code.
@@ -87,7 +100,17 @@ Run `references/qa-checks.md`. Minimum bar:
 - Recap table has 7 rows, no overlap, includes the as-of date.
 - File: 1080×1920 (or 1920×1080), 30 fps, H.264, yuv420p, −14 LUFS, true peak ≤ −1 dBTP.
 
-### 5. Deliver
+### 5. Audio (optional, recommended)
+
+With a voice-over, **the timing comes from the voice**, not from a fixed beat sheet. See `references/audio-pipeline.md`:
+
+1. Generate one voice clip per beat (edge-tts), measure each with ffprobe.
+2. Derive every card length from the measured speech, write it to a generated `voTiming.ts`.
+3. Synthesize the score in code (no licensed music), duck it under the voice.
+4. Mix by measure-then-gain, not dynamic `loudnorm`.
+5. Verify loudness, peak, voice/bed ratio, silent gaps and black frames.
+
+### 6. Deliver
 
 Hand over the MP4, `REPORT.md` (what was checked and what is still open), and the source folder so an eighth product is a one-line data edit.
 
@@ -150,6 +173,9 @@ Formula: `card = (total − hook − rules − reveal − recap) / (N − 1)`. T
 6. **as-of date on screen.** Prices change; a buyer's guide without a date is a liability.
 7. **Hold ≥ 1.2 s** of stillness at the end of every card, or viewers never read the price.
 8. **#1 gets the reveal** — bigger frame, longer hold, the only card with a musical accent.
+9. **Never open a card on an empty frame.** Starting the background, numeral or poster at opacity 0 looks fine in a still but registers as a black frame to `blackdetect` (and to a viewer). Start with something visible, then animate.
+10. **Load fonts with `FontFace` + `delayRender`**, from `public/fonts/`. System font fallbacks make the render non-deterministic across machines.
+11. **With a voice-over, derive the timing from the measured speech.** Never stretch a sentence to fit a card.
 
 ## Do / Don't
 
@@ -174,6 +200,7 @@ Formula: `card = (total − hook − rules − reveal − recap) / (N − 1)`. T
 - `references/data-contract.md` — JSON schema and validation rules
 - `references/remotion-recipe.md` — component tree and working code
 - `references/qa-checks.md` — the delivery checklist
+- `references/audio-pipeline.md` — voice-over, synthesized score, ducking, loudness
 - `assets/example-products.json` — a filled 7-item sample
 - `scripts/check_products.py` — validator
 

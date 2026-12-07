@@ -57,9 +57,15 @@ npx remotion still TopN out/stills/cut-02.png --frame=$((start + 1))
 ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,pix_fmt -of default=nw=1 out/top7-final.mp4
 ```
 
-- [ ] 1080×1920 (or 1920×1080), 30 fps, `h264`, `yuv420p`.
+- [ ] 1080×1920 (or 1920×1080), 30 fps, `h264`, `yuv420p` (not `yuvj420p`).
 - [ ] Duration within 0.1 s of plan.
-- [ ] No black frames at start or end.
+- [ ] No black frames at the start, end, or on any cut:
+
+```bash
+ffmpeg -i out/top7-final.mp4 -vf "blackdetect=d=0.1:pix_th=0.10" -an -f null -
+```
+
+A frame that fades in from nothing is reported here even when the still looks correct.
 
 ## 6. Loudness
 
@@ -70,6 +76,7 @@ ffmpeg -hide_banner -i out/top7-final.mp4 -af ebur128 -f null - 2>&1 | Select-St
 - [ ] Integrated loudness between −15 and −13 LUFS.
 - [ ] True peak ≤ −1.0 dBTP.
 - [ ] No silence longer than 0.5 s outside the hook.
+- [ ] With a voice-over: the music gap is ≥ 4 dB quieter than a speech window, and no sentence is cut off by a card change (see `audio-pipeline.md`).
 
 ## 7. Sync and content
 
