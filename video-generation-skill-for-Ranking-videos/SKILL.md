@@ -72,6 +72,12 @@ When the ranked things have no price (anime, games, films, restaurants), keep th
 
 Use the subject's dominant colour (cover art has one) for a soft radial glow behind the poster. Keep the numeral, the grid and the countdown identical to the product version.
 
+### 2.6 The 3D card variant
+
+When the cards should feel like physical objects, render the card in WebGL with `@remotion/three` + `@react-three/fiber`: the face drawn to a canvas texture, a thin 3D box, the card spinning in from the dark showing its back before turning to face the viewer. Keep the HTML overlay (score, meta, verdict) in normal DOM above the canvas.
+
+Read `references/3d-card-recipe.md` before building one. Two rules it inherits: reuse the flat cut's timing so the same audio can be muxed, and render 3D with `--concurrency 1 --timeout 150000` because WebGL shader compilation is flaky in headless Chrome.
+
 ### 3. Build
 
 Default route: **Remotion** — see `references/remotion-recipe.md` for the component tree, layout constants and working code.
@@ -176,6 +182,7 @@ Formula: `card = (total − hook − rules − reveal − recap) / (N − 1)`. T
 9. **Never open a card on an empty frame.** Starting the background, numeral or poster at opacity 0 looks fine in a still but registers as a black frame to `blackdetect` (and to a viewer). Start with something visible, then animate.
 10. **Load fonts with `FontFace` + `delayRender`**, from `public/fonts/`. System font fallbacks make the render non-deterministic across machines.
 11. **With a voice-over, derive the timing from the measured speech.** Never stretch a sentence to fit a card.
+12. **In 3D, keep the shader stable.** Do not let a material gain or lose a texture mid-render (gate the mesh on the texture), and render with `--concurrency 1 --timeout 150000`.
 
 ## Do / Don't
 
@@ -201,6 +208,7 @@ Formula: `card = (total − hook − rules − reveal − recap) / (N − 1)`. T
 - `references/remotion-recipe.md` — component tree and working code
 - `references/qa-checks.md` — the delivery checklist
 - `references/audio-pipeline.md` — voice-over, synthesized score, ducking, loudness
+- `references/3d-card-recipe.md` — 3D card scene: canvas textures, materials, mystery turn, pitfalls
 - `assets/example-products.json` — a filled 7-item sample
 - `scripts/check_products.py` — validator
 

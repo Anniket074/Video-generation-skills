@@ -171,6 +171,7 @@ Hook → Rules → Countdown #7 → … → #1 → Reveal → Recap
 | `references/remotion-recipe.md` | Component tree and working code |
 | `references/qa-checks.md` | Delivery checklist + `REPORT.md` template |
 | `references/audio-pipeline.md` | Voice-over, synthesized score, ducking, loudness |
+| `references/3d-card-recipe.md` | 3D card scene: canvas textures, materials, mystery turn, pitfalls |
 | `assets/example-products.json` | A complete 7-item set |
 | `scripts/check_products.py` | Validator, stdlib only |
 
